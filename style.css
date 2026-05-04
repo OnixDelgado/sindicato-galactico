@@ -1,0 +1,500 @@
+/* --- VARIABLES Y RESET --- */
+:root {
+    /* Paleta de colores inspirada en el logo "Sindicato Galáctico" */
+    --bg-dark: #1a1a1a;       /* Fondo negro carbón oscuro del logo */
+    --bg-card: #252525;       /* Gris oscuro para tarjetas y secciones */
+    --primary: #a33b3b;       /* Rojo oscuro y desaturado (casco, corona, líneas) */
+    --accent: #c9a86a;        /* Dorado apagado (estrella) para detalles especiales */
+    --text-main: #f0eade;     /* Crema claro (texto del logo y mapa) */
+    --text-muted: #c7c1b5;    /* Crema más oscuro para textos secundarios */
+    --discord: #5865F2;       /* Color oficial Discord (se puede dejar o ajustar al rojo) */
+    
+    /* Fuentes */
+    --font-heading: 'Orbitron', sans-serif;
+    --font-body: 'Roboto', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    font-family: var(--font-body);
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: 0.3s;
+}
+
+ul {
+    list-style: none;
+}
+
+/* --- UTILIDADES --- */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.section-padding {
+    padding: 80px 0;
+}
+
+.section-title {
+    font-family: var(--font-heading);
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-shadow: 0 0 10px rgba(163, 59, 59, 0.3); /* Glow sutil rojo */
+}
+
+.section-desc {
+    text-align: center;
+    color: var(--text-muted);
+    max-width: 700px;
+    margin: 0 auto 50px auto;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 30px;
+    border-radius: 4px;
+    font-family: var(--font-heading);
+    font-weight: bold;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-primary {
+    background-color: var(--primary); /* Usamos el rojo del logo */
+    color: var(--text-main);
+    border: 1px solid var(--primary);
+}
+
+.btn-primary:hover {
+    background-color: #8c3232; /* Rojo un poco más oscuro */
+    box-shadow: 0 0 15px rgba(163, 59, 59, 0.5);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    border: 1px solid var(--text-main); /* Borde crema */
+    color: var(--text-main);
+}
+
+.btn-secondary:hover {
+    background-color: var(--text-main);
+    color: var(--bg-dark);
+    box-shadow: 0 0 15px rgba(240, 234, 222, 0.3);
+}
+
+/* --- HEADER / NAV --- */
+.main-header {
+    background-color: rgba(26, 26, 26, 0.95); /* Color de fondo oscuro */
+    height: 70px;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 2px solid var(--primary); /* Línea roja delgada en el header */
+    backdrop-filter: blur(5px);
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 100%;
+}
+
+.logo {
+    display: flex;
+    align-items: center; /* Centra verticalmente */
+    gap: 12px; /* Espacio entre el logo y el texto */
+}
+
+/* NUEVA REGLA: Controla el tamaño de la imagen en el menú */
+.header-logo-img {
+    height: 45px; /* Altura fija para que quepa bien en el header de 70px */
+    width: auto;  /* Mantiene la proporción original */
+    filter: drop-shadow(0 0 2px rgba(0,0,0,0.5)); /* Sombra suave para que resalte */
+}
+
+/* REGLA MODIFICADA: Eliminamos el margen izquierdo si lo hubiera */
+.logo h1 {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    letter-spacing: 1px;
+    color: var(--text-main);
+    margin: 0; /* Aseguramos que no tenga márgenes extraños */
+}
+
+.logo .accent {
+    color: var(--primary); /* Sindicato en crema, Galáctico en rojo */
+}
+
+.navbar ul {
+    display: flex;
+    gap: 20px;
+}
+
+.navbar a {
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    position: relative;
+    color: var(--text-main);
+}
+
+.navbar a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    background: var(--primary); /* Subrayado rojo */
+    bottom: -5px;
+    left: 0;
+    transition: 0.3s;
+}
+
+.navbar a:hover::after {
+    width: 100%;
+}
+
+.mobile-menu-icon {
+    display: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--text-main);
+}
+
+/* --- HERO SECTION --- */
+.hero {
+    height: 100vh;
+    /* Fondo oscuro con un degradado sutil en rojo y la imagen */
+    background: linear-gradient(to bottom, rgba(26,26,26,0.6), var(--bg-dark)), url('https://images.unsplash.com/photo-1542223189-18b84852855d?q=80&w=2070&auto=format&fit=crop') no-repeat center center/cover;
+    /* Nota: Sigue siendo una URL de ejemplo. Reemplázala por una captura épica de Battlefront 2 */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    margin-top: -70px;
+    padding-top: 70px;
+}
+
+.hero-content h2 {
+    font-family: var(--font-heading);
+    font-size: 3.5rem;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    color: var(--text-main);
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+    color: var(--text-muted);
+}
+
+.hero-btns {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+
+/* --- SOCIAL BAR --- */
+.social-bar {
+    background: var(--bg-card);
+    padding: 15px 0;
+    border-bottom: 1px solid rgba(163, 59, 59, 0.2); /* Línea roja sutil */
+}
+
+.social-bar .container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+}
+
+.social-link {
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-muted);
+}
+
+.social-link:hover {
+    color: var(--primary); /* Hover en rojo */
+}
+
+/* --- SECCIÓN GUÍAS (GRID) --- */
+.bg-dark {
+    background-color: #202020; /* Un poco más claro que el body */
+}
+
+.grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.card-box {
+    background: var(--bg-card);
+    padding: 30px;
+    border-radius: 4px;
+    border: 1px solid rgba(163, 59, 59, 0.1); /* Borde rojo sutil */
+    transition: transform 0.3s;
+}
+
+.card-box:hover {
+    transform: translateY(-5px);
+    border-color: var(--primary);
+}
+
+.icon-large {
+    font-size: 2.5rem;
+    color: var(--primary); /* Iconos en rojo */
+    margin-bottom: 20px;
+}
+
+.card-box h3 {
+    font-family: var(--font-heading);
+    margin-bottom: 15px;
+    color: var(--text-main);
+}
+
+.card-box p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+}
+
+.link-text {
+    color: var(--primary);
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+/* --- STAR CARDS (MEJORES CARTAS) --- */
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.hero-card {
+    background: var(--bg-card);
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid rgba(163, 59, 59, 0.2); /* Borde rojo sutil */
+}
+
+.hero-info {
+    padding: 20px;
+}
+
+.hero-info h3 {
+    font-family: var(--font-heading);
+    margin-bottom: 15px;
+    color: var(--text-main);
+}
+
+.star-cards-list li {
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(163, 59, 59, 0.1); /* Línea roja sutil */
+    padding-bottom: 5px;
+    color: var(--text-muted);
+}
+
+.rarity {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-weight: bold;
+}
+
+.rarity.purple {
+    background-color: #9b59b6; /* Mantengo el púrpura del juego */
+    color: white;
+}
+
+/* --- FORO (VISUAL) --- */
+.forum-container {
+    background: var(--bg-card);
+    border: 1px solid rgba(163, 59, 59, 0.2);
+    border-radius: 4px;
+}
+
+.forum-header, .forum-row {
+    display: grid;
+    grid-template-columns: 3fr 1fr 1fr;
+    padding: 15px 20px;
+    align-items: center;
+}
+
+.forum-header {
+    background: rgba(163, 59, 59, 0.1); /* Fondo rojo sutil */
+    font-weight: bold;
+    font-family: var(--font-heading);
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    color: var(--primary);
+}
+
+.forum-row {
+    border-bottom: 1px solid rgba(163, 59, 59, 0.1);
+    transition: background 0.2s;
+}
+
+.forum-row:hover {
+    background: rgba(163, 59, 59, 0.05);
+}
+
+.forum-row h4 {
+    font-size: 1rem;
+    margin-bottom: 5px;
+    cursor: pointer;
+    color: var(--text-main);
+}
+
+.forum-row h4:hover {
+    color: var(--primary);
+}
+
+.tag {
+    font-size: 0.7rem;
+    background: #333;
+    padding: 2px 8px;
+    border-radius: 10px;
+    color: var(--text-muted);
+}
+
+.user, .replies {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+/* --- GALERÍA --- */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 15px;
+}
+
+.gallery-item {
+    height: 200px;
+    background-color: var(--bg-card); /* Placeholder oscuro */
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(240, 234, 222, 0.2); /* Color crema transparente */
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    border: 1px solid transparent;
+}
+
+.gallery-item:hover {
+    background-color: #303030;
+    border-color: var(--primary);
+    box-shadow: 0 0 15px rgba(163, 59, 59, 0.3);
+}
+
+/* --- FOOTER --- */
+footer {
+    background-color: #151515; /* Fondo muy oscuro */
+    padding: 50px 0 20px 0;
+    border-top: 2px solid var(--primary); /* Línea roja en el footer */
+    margin-top: 50px;
+    text-align: center;
+}
+
+.footer-logo h2 {
+    font-family: var(--font-heading);
+    color: var(--primary);
+    margin-bottom: 20px;
+}
+
+.footer-links {
+    margin-bottom: 20px;
+}
+
+.footer-links a {
+    color: var(--text-muted);
+    margin: 0 15px;
+    font-size: 0.9rem;
+}
+
+.footer-links a:hover {
+    color: var(--text-main);
+}
+
+.copyright p {
+    font-size: 0.8rem;
+    color: #666;
+}
+
+/* --- RESPONSIVE (MÓVIL) --- */
+@media (max-width: 768px) {
+    .nav-container {
+        position: relative;
+    }
+
+    .mobile-menu-icon {
+        display: block;
+    }
+
+    .navbar {
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: var(--bg-dark); /* Fondo oscuro en menú móvil */
+        display: none;
+        border-bottom: 2px solid var(--primary);
+    }
+    
+    .navbar.active {
+        display: block;
+    }
+
+    .navbar ul {
+        flex-direction: column;
+        padding: 20px;
+        gap: 15px;
+    }
+
+    .hero-content h2 {
+        font-size: 2.2rem;
+    }
+
+    .forum-header, .forum-row {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+    
+    .user, .replies {
+        font-size: 0.8rem;
+        display: inline-block;
+        margin-right: 15px;
+    }
+}
